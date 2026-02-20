@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Food Adda - Discover delicious recipes from around the world. Easy to cook recipes for beginners and experts.">
+    <meta name="keywords" content="recipes, food, cooking, Indian recipes, desserts, vegetarian, non-vegetarian">
+    <title>Food Adda - Delicious Recipes for Everyone</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ============ PRELOADER ============ -->
+    <div id="preloader">
+        <div class="loader">
+            <div class="loader-icon">🍳</div>
+            <p>Cooking something delicious...</p>
+        </div>
+    </div>
+
+    <!-- ============ NAVIGATION ============ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">🍽️</span>
+                <span class="logo-text">Food <span class="highlight">Adda</span></span>
+            </a>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#categories" class="nav-link">Categories</a></li>
+                <li><a href="#recipes" class="nav-link">Recipes</a></li>
+                <li><a href="#popular" class="nav-link">Popular</a></li>
+                <li><a href="#tips" class="nav-link">Tips</a></li>
+                <li><a href="#newsletter" class="nav-link">Subscribe</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="search-box" id="searchBox">
+                    <input type="text" id="searchInput" placeholder="Search recipes..." autocomplete="off">
+                    <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+                <button class="search-toggle" id="searchToggle"><i class="fas fa-search"></i></button>
+                <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <button class="hamburger" id="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ HERO SECTION ============ -->
+    <section class="hero" id="home">
+        <div class="hero-slider">
+            <div class="hero-slide active" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200');">
+                <div class="hero-content">
+                    <span class="hero-badge">🔥 Trending Now</span>
+                    <h1>Welcome to <span class="highlight">Food Adda</span></h1>
+                    <p>Discover mouth-watering recipes from around the world. From traditional Indian cuisine to international flavors.</p>
+                    <div class="hero-buttons">
+                        <a href="#recipes" class="btn btn-primary">Explore Recipes</a>
+                        <a href="#categories" class="btn btn-outline">View Categories</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number">500+</span>
+                            <span class="stat-label">Recipes</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Categories</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">10K+</span>
+                            <span class="stat-label">Food Lovers</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200');">
+                <div class="hero-content">
+                    <span class="hero-badge">👨‍🍳 Chef's Special</span>
+                    <h1>Cook Like a <span class="highlight">Pro Chef</span></h1>
+                    <p>Step-by-step recipes with detailed instructions, cooking tips, and video tutorials.</p>
+                    <div class="hero-buttons">
+                        <a href="#recipes" class="btn btn-primary">Start Cooking</a>
+                        <a href="#tips" class="btn btn-outline">Cooking Tips</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=1200');">
+                <div class="hero-content">
+                    <span class="hero-badge">🌿 Healthy Living</span>
+                    <h1>Healthy & <span class="highlight">Tasty</span> Food</h1>
+                    <p>Nutritious recipes that don't compromise on taste. Eat healthy, live happy!</p>
+                    <div class="hero-buttons">
+                        <a href="#recipes" class="btn btn-primary">Healthy Recipes</a>
+                        <a href="#newsletter" class="btn btn-outline">Get Updates</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slider-controls">
+            <button class="slider-btn prev-btn" id="prevSlide"><i class="fas fa-chevron-left"></i></button>
+            <div class="slider-dots" id="sliderDots"></div>
+            <button class="slider-btn next-btn" id="nextSlide"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="scroll-indicator">
+            <a href="#categories"><i class="fas fa-chevron-down"></i></a>
+        </div>
+    </section>
+
+    <!-- ============ CATEGORIES SECTION ============ -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">What We Offer</span>
+                <h2 class="section-title">Recipe <span class="highlight">Categories</span></h2>
+                <p class="section-subtitle">Explore our wide range of recipe categories</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card" data-category="breakfast">
+                    <div class="category-icon">🥞</div>
+                    <h3>Breakfast</h3>
+                    <p>45 Recipes</p>
+                    <div class="category-overlay">
+                        <span>View All →</span>
+                    </div>
+                </div>
+                <div class="category-card" data-category="lunch">
+                    <div class="category-icon">🍛</div>
+                    <h3>Lunch</h3>
+                    <p>78 Recipes</p>
+                    <div class="category-overlay">
+                        <span>View All →</span>
+                    </div>
+                </div>
+                <div class="category-card" data-category="dinner">
+                    <div class="category-icon">🍽️</div>
+                    <h3>Dinner</h3>
+                    <p>65 Recipes</p>
+                    <div class="category-overlay">
+                        <span>View All →</span>
+                    </div>
+                </div>
+                <div class="category-card" data-category="desserts">
+                    <div class="category-icon">🍰</div>
+                    <h3>Desserts</h3>
+                    <p>52 Recipes</p>
+                    <div class="category-overlay">
+                        <span>View All →</span>
+                    </div>
+                </div>
+                <div class="category-card" data-category="snacks">
+                    <div class="category-icon">🍿</div>
+                    <h3>Snacks</h3>
+                    <p>38 Recipes</p>
+                    <div class="category-overlay">
+                        <span>View All →</span>
+                    </div>
+                </div>
+                <div class="category-card" data-category="drinks">
+                    <div class="category-icon">🥤</div>
+                    <h3>Drinks</h3>
+                    <p>30 Recipes</p>
+                    <div class="category-overlay">
+                        <span>View All →</span>
+                    </div>
+                </div>
+                <div class="category-card" data-category="salads">
+                    <div class="category-icon">🥗</div>
+                    <h3>Salads</h3>
+                    <p>25 Recipes</p>
+                    <div class="category-overlay">
+                        <span>View All →</span>
+                    </div>
+                </div>
+                <div class="category-card" data-category="soups">
+                    <div class="category-icon">🍜</div>
+                    <h3>Soups</h3>
+                    <p>22 Recipes</p>
+                    <div class="category-overlay">
+                        <span>View All →</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FEATURED RECIPES SECTION ============ -->
+    <section class="recipes-section" id="recipes">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Delicious Picks</span>
+                <h2 class="section-title">Featured <span class="highlight">Recipes</span></h2>
+                <p class="section-subtitle">Hand-picked recipes loved by our community</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="vegetarian">🥬 Vegetarian</button>
+                <button class="filter-btn" data-filter="non-vegetarian">🍗 Non-Veg</button>
+                <button class="filter-btn" data-filter="vegan">🌱 Vegan</button>
+                <button class="filter-btn" data-filter="quick">⚡ Quick & Easy</button>
+            </div>
+
+            <!-- Recipe Cards Grid -->
+            <div class="recipes-grid" id="recipesGrid">
+                <!-- Recipe Card 1 -->
+                <div class="recipe-card" data-category="vegetarian" data-name="Butter Paneer Masala">
+                    <div class="recipe-image">
+                        <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400" alt="Butter Paneer Masala" loading="lazy">
+                        <div class="recipe-badges">
+                            <span class="badge veg">🟢 Veg</span>
+                            <span class="badge time"><i class="far fa-clock"></i> 30 min</span>
+                        </div>
+                        <button class="favorite-btn" title="Add to favorites"><i class="far fa-heart"></i></button>
+                        <div class="recipe-difficulty">
+                            <span class="difficulty easy">Easy</span>
+                        </div>
+                    </div>
+                    <div class="recipe-content">
+                        <div class="recipe-category-tag">Indian Cuisine</div>
+                        <h3 class="recipe-title">Butter Paneer Masala</h3>
+                        <p class="recipe-description">Rich and creamy paneer curry made with butter, tomatoes, and aromatic spices.</p>
+                        <div class="recipe-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-fire"></i>
+                                <span>320 cal</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-utensils"></i>
+                                <span>4 servings</span>
+                            </div>
+                        </div>
+                        <div class="recipe-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating-text">4.5 (128 reviews)</span>
+                        </div>
+                        <div class="recipe-footer">
+                            <div class="chef-info">
+                                <div class="chef-avatar">👨‍🍳</div>
+                                <span>Chef Rahul</span>
+                            </div>
+                            <button class="view-recipe-btn" onclick="openRecipeModal('Butter Paneer Masala')">View Recipe</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recipe Card 2 -->
+                <div class="recipe-card" data-category="non-vegetarian" data-name="Chicken Biryani">
+                    <div class="recipe-image">
+                        <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400" alt="Chicken Biryani" loading="lazy">
+                        <div class="recipe-badges">
+                            <span class="badge non-veg">🔴 Non-Veg</span>
+                            <span class="badge time"><i class="far fa-clock"></i> 60 min</span>
+                        </div>
+                        <button class="favorite-btn" title="Add to favorites"><i class="far fa-heart"></i></button>
+                        <div class="recipe-difficulty">
+                            <span class="difficulty medium">Medium</span>
+                        </div>
+                    </div>
+                    <div class="recipe-content">
+                        <div class="recipe-category-tag">Indian Cuisine</div>
+                        <h3 class="recipe-title">Chicken Biryani</h3>
+                        <p class="recipe-description">Fragrant basmati rice layered with spiced chicken and caramelized onions.</p>
+                        <div class="recipe-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-fire"></i>
+                                <span>450 cal</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-utensils"></i>
+                                <span>6 servings</span>
+                            </div>
+                        </div>
+                        <div class="recipe-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-text">5.0 (256 reviews)</span>
+                        </div>
+                        <div class="recipe-footer">
+                            <div class="chef-info">
+                                <div class="chef-avatar">👩‍🍳</div>
+                                <span>Chef Priya</span>
+                            </div>
+                            <button class="view-recipe-btn" onclick="openRecipeModal('Chicken Biryani')">View Recipe</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recipe Card 3 -->
+                <div class="recipe-card" data-category="vegan" data-name="Avocado Smoothie Bowl">
+                    <div class="recipe-image">
+                        <img src="https://images.unsplash.com/photo-1511690743698-d9d18f7e20f1?w=400" alt="Avocado Smoothie Bowl" loading="lazy">
+                        <div class="recipe-badges">
+                            <span class="badge vegan">🌱 Vegan</span>
+                            <span class="badge time"><i class="far fa-clock"></i> 10 min</span>
+                        </div>
+                        <button class="favorite-btn" title="Add to favorites"><i class="far fa-heart"></i></button>
+                        <div class="recipe-difficulty">
+                            <span class="difficulty easy">Easy</span>
+                        </div>
+                    </div>
+                    <div class="recipe-content">
+                        <div class="recipe-category-tag">Healthy Bowl</div>
+                        <h3 class="recipe-title">Avocado Smoothie Bowl</h3>
+                        <p class="recipe-description">A nutritious and creamy smoothie bowl topped with fresh fruits and granola.</p>
+                        <div class="recipe-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-fire"></i>
+                                <span>220 cal</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-utensils"></i>
+                                <span>1 serving</span>
+                            </div>
+                        </div>
+                        <div class="recipe-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="rating-text">4.0 (89 reviews)</span>
+                        </div>
+                        <div class="recipe-footer">
+                            <div class="chef-info">
+                                <div class="chef-avatar">👩‍🍳</div>
+                                <span>Chef Anita</span>
+                            </div>
+                            <button class="view-recipe-btn" onclick="openRecipeModal('Avocado Smoothie Bowl')">View Recipe</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recipe Card 4 -->
+                <div class="recipe-card" data-category="quick" data-name="Masala Omelette">
+                    <div class="recipe-image">
+                        <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400" alt="Masala Omelette" loading="lazy">
+                        <div class="recipe-badges">
+                            <span class="badge veg">🟢 Egg</span>
+                            <span class="badge time"><i class="far fa-clock"></i> 5 min</span>
+                        </div>
+                        <button class="favorite-btn" title="Add to favorites"><i class="far fa-heart"></i></button>
+                        <div class="recipe-difficulty">
+                            <span class="difficulty easy">Easy</span>
+                        </div>
+                    </div>
+                    <div class="recipe-content">
+                        <div class="recipe-category-tag">Quick & Easy</div>
+                        <h3 class="recipe-title">Masala Omelette</h3>
+                        <p class="recipe-description">Spicy Indian-style omelette with onions, tomatoes, green chilies and fresh herbs.</p>
+                        <div class="recipe-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-fire"></i>
+                                <span>180 cal</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-utensils"></i>
+                                <span>1 serving</span>
+                            </div>
+                        </div>
+                        <div class="recipe-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating-text">4.3 (67 reviews)</span>
+                        </div>
+                        <div class="recipe-footer">
+                            <div class="chef-info">
+                                <div class="chef-avatar">👨‍🍳</div>
+                                <span>Chef Vikram</span>
+                            </div>
+                            <button class="view-recipe-btn" onclick="openRecipeModal('Masala Omelette')">View Recipe</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recipe Card 5 -->
+                <div class="recipe-card" data-category="vegetarian" data-name="Chole Bhature">
+                    <div class="recipe-image">
+                        <img src="https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=400" alt="Chole Bhature" loading="lazy">
+                        <div class="recipe-badges">
+                            <span class="badge veg">🟢 Veg</span>
+                            <span class="badge time"><i class="far fa-clock"></i> 45 min</span>
+                        </div>
+                        <button class="favorite-btn" title="Add to favorites"><i class="far fa-heart"></i></button>
+                        <div class="recipe-difficulty">
+                            <span class="difficulty medium">Medium</span>
+                        </div>
+                    </div>
+                    <div class="recipe-content">
+                        <div class="recipe-category-tag">North Indian</div>
+                        <h3 class="recipe-title">Chole Bhature</h3>
+                        <p class="recipe-description">Spicy chickpea curry served with fluffy deep-fried bread. A North Indian favorite!</p>
+                        <div class="recipe-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-fire"></i>
+                                <span>520 cal</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-utensils"></i>
+                                <span>4 servings</span>
+                            </div>
+                        </div>
+                        <div class="recipe-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-text">4.9 (198 reviews)</span>
+                        </div>
+                        <div class="recipe-footer">
+                            <div class="chef-info">
+                                <div class="chef-avatar">👨‍🍳</div>
+                                <span>Chef Amit</span>
+                            </div>
+                            <button class="view-recipe-btn" onclick="openRecipeModal('Chole Bhature')">View Recipe</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recipe Card 6 -->
+                <div class="recipe-card" data-category="non-vegetarian" data-name="Butter Chicken">
+                    <div class="recipe-image">
+                        <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=400" alt="Butter Chicken" loading="lazy">
+                        <div class="recipe-badges">
+                            <span class="badge non-veg">🔴 Non-Veg</span>
+                            <span class="badge time"><i class="far fa-clock"></i> 40 min</span>
+                        </div>
+                        <button class="favorite-btn" title="Add to favorites"><i class="far fa-heart"></i></button>
+                        <div class="recipe-difficulty">
+                            <span class="difficulty medium">Medium</span>
+                        </div>
+                    </div>
+                    <div class="recipe-content">
+                        <div class="recipe-category-tag">Indian Cuisine</div>
+                        <h3 class="recipe-title">Butter Chicken</h3>
+                        <p class="recipe-description">Creamy tomato-based chicken curry with aromatic spices and butter. A classic!</p>
+                        <div class="recipe-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-fire"></i>
+                                <span>380 cal</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-utensils"></i>
+                                <span>4 servings</span>
+                            </div>
+                        </div>
+                        <div class="recipe-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-text">4.9 (312 reviews)</span>
+                        </div>
+                        <div class="recipe-footer">
+                            <div class="chef-info">
+                                <div class="chef-avatar">👨‍🍳</div>
+                                <span>Chef Sanjeev</span>
+                            </div>
+                            <button class="view-recipe-btn" onclick="openRecipeModal('Butter Chicken')">View Recipe</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="load-more-container">
+                <button class="btn btn-primary load-more-btn" id="loadMoreBtn">Load More Recipes</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ POPULAR RECIPES (Horizontal Scroll) ============ -->
+    <section class="popular-section" id="popular">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Most Loved</span>
+                <h2 class="section-title">Popular <span class="highlight">This Week</span></h2>
+                <p class="section-subtitle">Recipes trending among our food lovers</p>
+            </div>
+            <div class="popular-scroll-container">
+                <button class="scroll-btn scroll-left" id="scrollLeft"><i class="fas fa-chevron-left"></i></button>
+                <div class="popular-scroll" id="popularScroll">
+                    <div class="popular-card">
+                        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=300" alt="Pancakes">
+                        <div class="popular-info">
+                            <span class="popular-rank">#1</span>
+                            <h4>Fluffy Pancakes</h4>
+                            <div class="popular-meta">
+                                <span><i class="far fa-clock"></i> 15 min</span>
+                                <span><i class="fas fa-star"></i> 4.8</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="popular-card">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=300" alt="Pizza">
+                        <div class="popular-info">
+                            <span class="popular-rank">#2</span>
+                            <h4>Homemade Pizza</h4>
+                            <div class="popular-meta">
+                                <span><i class="far fa-clock"></i> 35 min</span>
+                                <span><i class="fas fa-star"></i> 4.9</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="popular-card">
+                        <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=300" alt="Pasta">
+                        <div class="popular-info">
+                            <span class="popular-rank">#3</span>
+                            <h4>Creamy Pasta</h4>
+                            <div class="popular-meta">
+                                <span><i class="far fa-clock"></i> 25 min</span>
+                                <span><i class="fas fa-star"></i> 4.7</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="popular-card">
+                        <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=300" alt="Burger">
+                        <div class="popular-info">
+                            <span class="popular-rank">#4</span>
+                            <h4>Classic Burger</h4>
+                            <div class="popular-meta">
+                                <span><i class="far fa-clock"></i> 20 min</span>
+                                <span><i class="fas fa-star"></i> 4.6</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="popular-card">
+                        <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=300" alt="Tacos">
+                        <div class="popular-info">
+                            <span class="popular-rank">#5</span>
+                            <h4>Spicy Tacos</h4>
+                            <div class="popular-meta">
+                                <span><i class="far fa-clock"></i> 25 min</span>
+                                <span><i class="fas fa-star"></i> 4.5</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="popular-card">
+                        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=300" alt="Ice Cream">
+                        <div class="popular-info">
+                            <span class="popular-rank">#6</span>
+                            <h4>Ice Cream Sundae</h4>
+                            <div class="popular-meta">
+                                <span><i class="far fa-clock"></i> 10 min</span>
+                                <span><i class="fas fa-star"></i> 4.8</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="scroll-btn scroll-right" id="scrollRight"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ COOKING TIPS SECTION ============ -->
+    <section class="tips-section" id="tips">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Pro Tips</span>
+                <h2 class="section-title">Cooking <span class="highlight">Tips & Tricks</span></h2>
+                <p class="section-subtitle">Upgrade your cooking skills with these expert tips</p>
+            </div>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-number">01</div>
+                    <div class="tip-icon">🧂</div>
+                    <h3>Season Properly</h3>
+                    <p>Always taste your food while cooking and season in layers. Salt enhances flavors, so add it at different stages of cooking for the best results.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-number">02</div>
+                    <div class="tip-icon">🔥</div>
+                    <h3>Control Heat</h3>
+                    <p>Don't always cook on high heat. Medium heat gives better results for most dishes. High heat is great for searing, low for slow cooking.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-number">03</div>
+                    <div class="tip-icon">🔪</div>
+                    <h3>Sharp Knives</h3>
+                    <p>A sharp knife is safer than a dull one. Keep your knives sharp and learn proper cutting techniques to speed up your prep work.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-number">04</div>
+                    <div class="tip-icon">📝</div>
+                    <h3>Prep First</h3>
+                    <p>Mise en place - prepare and measure all ingredients before you start cooking. This makes the cooking process smooth and stress-free.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-number">05</div>
+                    <div class="tip-icon">🌡️</div>
+                    <h3>Room Temperature</h3>
+                    <p>Let meat and eggs come to room temperature before cooking. This ensures even cooking and better texture in your dishes.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-number">06</div>
+                    <div class="tip-icon">🫕</div>
+                    <h3>Don't Overcrowd</h3>
+                    <p>Don't overcrowd the pan. Cook in batches if needed. Overcrowding leads to steaming instead of browning, affecting flavor and texture.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ RECIPE OF THE DAY ============ -->
+    <section class="recipe-of-day">
+        <div class="container">
+            <div class="rotd-wrapper">
+                <div class="rotd-image">
+                    <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600" alt="Recipe of the Day">
+                    <div class="rotd-badge">🏆 Recipe of the Day</div>
+                </div>
+                <div class="rotd-content">
+                    <span class="rotd-tag">Today's Special</span>
+                    <h2>Dal Makhani</h2>
+                    <p>Creamy and rich lentil curry slow-cooked with butter, cream, and aromatic spices. A Punjabi classic that pairs perfectly with naan or rice.</p>
+                    <div class="rotd-details">
+                        <div class="rotd-detail">
+                            <i class="far fa-clock"></i>
+                            <span>Prep: 20 min</span>
+                        </div>
+                        <div class="rotd-detail">
+                            <i class="fas fa-fire"></i>
+                            <span>Cook: 4 hours</span>
+                        </div>
+                        <div class="rotd-detail">
+                            <i class="fas fa-utensils"></i>
+                            <span>Serves: 6</span>
+                        </div>
+                        <div class="rotd-detail">
+                            <i class="fas fa-signal"></i>
+                            <span>Medium</span>
+                        </div>
+                    </div>
+                    <h4>Ingredients:</h4>
+                    <ul class="rotd-ingredients">
+                        <li>1 cup whole black lentils (urad dal)</li>
+                        <li>¼ cup kidney beans (rajma)</li>
+                        <li>3 tablespoons butter</li>
+                        <li>1 cup tomato puree</li>
+                        <li>½ cup fresh cream</li>
+                        <li>Ginger, garlic, spices to taste</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="openRecipeModal('Dal Makhani')">View Full Recipe</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ NEWSLETTER SECTION ============ -->
+    <section class="newsletter-section" id="newsletter">
+        <div class="container">
+            <div class="newsletter-wrapper">
+                <div class="newsletter-content">
+                    <span class="newsletter-icon">📧</span>
+                    <h2>Get Recipes in Your <span class="highlight">Inbox</span></h2>
+                    <p>Subscribe to our newsletter and receive new recipes, cooking tips, and exclusive content every week!</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required id="subName">
+                            <input type="email" placeholder="Your Email" required id="subEmail">
+                            <button type="submit" class="btn btn-primary">Subscribe <i class="fas fa-paper-plane"></i></button>
+                        </div>
+                        <p class="form-note"><i class="fas fa-lock"></i> We respect your privacy. Unsubscribe at any time.</p>
+                    </form>
+                    <div class="subscriber-count">
+                        <div class="subscriber-avatars">
+                            <span>👨</span>
+                            <span>👩</span>
+                            <span>👨‍🍳</span>
+                            <span>👩‍🍳</span>
+                        </div>
+                        <p>Join <strong>10,000+</strong> food lovers already subscribed!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS SECTION ============ -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">What People Say</span>
+                <h2 class="section-title">Our Food <span class="highlight">Lovers</span></h2>
+                <p class="section-subtitle">Real reviews from our community members</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Food Adda has transformed my cooking! The recipes are easy to follow and always turn out delicious. My family loves every dish I make from here!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👩</div>
+                        <div class="author-info">
+                            <h4>Sneha Sharma</h4>
+                            <span>Home Cook, Mumbai</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card featured-testimonial">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"As a professional chef, I appreciate the authenticity of recipes on Food Adda. The traditional recipes are spot on, and the modern twists are creative!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👨‍🍳</div>
+                        <div class="author-info">
+                            <h4>Rajesh Kumar</h4>
+                            <span>Professional Chef, Delhi</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"The vegan recipes section is amazing! I've found so many healthy and tasty options. The cooking tips section has improved my skills significantly."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👩</div>
+                        <div class="author-info">
+                            <h4>Meera Patel</h4>
+                            <span>Food Blogger, Bangalore</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CONTACT SECTION ============ -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Get In Touch</span>
+                <h2 class="section-title">Contact <span class="highlight">Us</span></h2>
+                <p class="section-subtitle">Have questions or want to share your recipe? Reach out!</p>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4>Address</h4>
+                            <p>123 Food Street, Culinary City, India 110001</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 98765 43210</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>hello@foodadda.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h4>Working Hours</h4>
+                            <p>Mon - Sat: 9AM - 6PM</p>
+                        </div>
+                    </div>
+                    <div class="contact-socials">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="contactName">Full Name</label>
+                            <input type="text" id="contactName" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="contactEmail">Email</label>
+                            <input type="email" id="contactEmail" placeholder="Your Email" required>
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="contactSubject">Subject</label>
+                        <select id="contactSubject" required>
+                            <option value="">Select a subject</option>
+                            <option value="recipe-suggestion">Recipe Suggestion</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="collaboration">Collaboration</option>
+                            <option value="support">Support</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="contactMessage">Message</label>
+                        <textarea id="contactMessage" rows="5" placeholder="Your message..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Send Message <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <div class="footer-logo">
+                            <span class="logo-icon">🍽️</span>
+                            <span class="logo-text">Food <span class="highlight">Adda</span></span>
+                        </div>
+                        <p>Your go-to destination for delicious recipes, cooking tips, and culinary inspiration. Cook with love, eat with joy!</p>
+                        <div class="footer-socials">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="@moster.jay89"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-pinterest"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#categories">Categories</a></li>
+                            <li><a href="#recipes">Recipes</a></li>
+                            <li><a href="#tips">Cooking Tips</a></li>
+                            <li><a href="#contact">Contact Us</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Categories</h3>
+                        <ul>
+                            <li><a href="#">Breakfast</a></li>
+                            <li><a href="#">Lunch</a></li>
+                            <li><a href="#">Dinner</a></li>
+                            <li><a href="#">Desserts</a></li>
+                            <li><a href="#">Snacks</a></li>
+                            <li><a href="#">Drinks</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Newsletter</h3>
+                        <p>Subscribe for weekly recipes and tips.</p>
+                        <form class="footer-newsletter">
+                            <input type="email" placeholder="Your email">
+                            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </form>
+                        <div class="footer-app-badges">
+                            <p>Coming Soon on:</p>
+                            <div class="app-badges">
+                                <span class="app-badge">📱 iOS</span>
+                                <span class="app-badge">📱 Android</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2024 Food Adda. All rights reserved. Made with ❤️ for food lovers.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ RECIPE MODAL ============ -->
+    <div class="modal-overlay" id="recipeModal">
+        <div class="modal">
+            <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            <div class="modal-content" id="modalContent">
+                <!-- Content will be dynamically injected -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ BACK TO TOP BUTTON ============ -->
+    <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- ============ TOAST NOTIFICATION ============ -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
